@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>红 · hong</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','PingFang SC',sans-serif;background:#0a0a0a;color:#e0d0c0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
+h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:300;letter-spacing:0.3em;margin-top:1rem;margin-bottom:0.5rem;background:linear-gradient(135deg,#ff4444,#ff8800);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:0.9rem;color:#887a6e;letter-spacing:0.2em;margin-bottom:2rem}
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;width:100%;max-width:700px;margin-bottom:2rem}
+.swatch{aspect-ratio:1;border-radius:8px;cursor:pointer;transition:transform .2s;position:relative;overflow:hidden}
+.swatch:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(255,68,68,.3)}
+.swatch .label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);padding:4px 6px;font-size:.7rem;color:#f0e0d0;text-align:center}
+.preview{background:#1a1410;border-radius:12px;padding:1.5rem 2.5rem;text-align:center;border:1px solid #2a2018}
+.preview .box{width:80px;height:80px;border-radius:10px;margin:0 auto .8rem;transition:background .3s}
+.preview .name{font-size:1.2rem;color:#f0e0d0;margin-bottom:.2rem}
+.preview .hex{font-size:.8rem;color:#887a6e;font-family:monospace}
+</style></head><body>
+<h1>红</h1><p class="sub">HONG · 中国传统红色色谱</p>
+<div class="palette" id="p"></div>
+<div class="preview"><div class="box" id="box"></div><div class="name" id="name"></div><div class="hex" id="hex"></div></div>
+<script>
+const d=[{h:'#CC0000',n:'中国红'},{h:'#8B0000',n:'暗红'},{h:'#C41E3A',n:'朱红'},{h:'#D21F3C',n:'胭脂'},{h:'#E34234',n:'朱砂'},{h:'#FF4040',n:'绯红'},{h:'#FF6347',n:'番茄'},{h:'#E97451',n:'赤陶'},{h:'#9B1B30',n:'枣红'},{h:'#722F37',n:'酒红'},{h:'#B7410E',n:'铁锈'},{h:'#CD5C5C',n:'印度红'}];
+const el=document.getElementById('p');d.forEach((x,i)=>{const s=document.createElement('div');s.className='swatch';s.style.background=x.h;s.innerHTML='<div class="label">'+x.n+'</div>';s.onclick=()=>{document.getElementById('box').style.background=x.h;document.getElementById('name').textContent=x.n;document.getElementById('hex').textContent=x.h;document.querySelectorAll('.swatch').forEach(e=>e.style.outline='none');s.style.outline='2px solid #fff';};el.appendChild(s);if(i==0){document.getElementById('box').style.background=x.h;document.getElementById('name').textContent=x.n;document.getElementById('hex').textContent=x.h;s.style.outline='2px solid #fff';}});
+</script></body></html>
